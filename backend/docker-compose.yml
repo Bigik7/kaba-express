@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_USER: kaba
+      POSTGRES_PASSWORD: kaba
+      POSTGRES_DB: kaba_express
+    ports:
+      - "5432:5432"
+    volumes:
+      - kaba_pg:/var/lib/postgresql/data
+      - ./src/database/migrations/001_initial.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./src/database/seed/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ./src/database/migrations/002_profiles.sql:/docker-entrypoint-initdb.d/03_profiles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kaba -d kaba_express"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - kaba_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  kaba_pg:
+  kaba_redis:

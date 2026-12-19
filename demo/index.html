@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaba Express — démo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface: #f9f9ff;
+      --ink: #111c2d;
+      --muted: #5b4039;
+      --orange: #ff5722;
+      --orange-deep: #b02f00;
+      --green: #006c49;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --soft: #f0f3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+    }
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    .mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--orange);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+    }
+    h1 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 40px;
+      letter-spacing: -0.03em;
+      margin: 16px 0 8px;
+    }
+    h1 span { color: var(--orange); }
+    .lead { color: var(--muted); max-width: 520px; line-height: 1.5; }
+    .banner {
+      margin: 24px 0;
+      background: #ffdbd1;
+      color: #3b0900;
+      border-radius: 999px;
+      display: inline-block;
+      padding: 6px 14px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 2px 8px -2px rgba(30, 41, 59, 0.04);
+    }
+    a.card:hover { border-color: var(--orange); }
+    a.card strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    a.card span { color: var(--muted); font-size: 14px; line-height: 1.4; }
+    .go {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--orange);
+      color: white;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 36px;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td { text-align: left; padding: 12px 16px; font-size: 14px; }
+    th {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      background: var(--soft);
+    }
+    tr + tr td { border-top: 1px solid var(--border); }
+    code { font-family: ui-monospace, monospace; }
+    h2 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 20px;
+      margin: 36px 0 0;
+    }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">K</div>
+    <h1>KABA <span>Express</span></h1>
+    <p class="lead">Livreurs salariés et partenaires certifiés à Lomé. Cette démo tourne entièrement dans le navigateur, sans serveur.</p>
+    <div class="banner">MODE DÉMO — CODE OTP : 123456</div>
+    <div class="grid">
+      <a class="card" href="client/">
+        <strong>Application client</strong>
+        <span>Commander et suivre une course depuis Lomé.</span>
+        <div class="go">Ouvrir</div>
+      </a>
+      <a class="card" href="livreur/">
+        <strong>Application livreur</strong>
+        <span>Prise de service, zone d’attache et moto.</span>
+        <div class="go">Ouvrir</div>
+      </a>
+      <a class="card" href="backoffice/">
+        <strong>Back-office</strong>
+        <span>Super Admin multi-zones ou admin cloisonné.</span>
+        <div class="go">Ouvrir</div>
+      </a>
+      <a class="card" href="design-system/">
+        <strong>Charte graphique</strong>
+        <span>Composants Lomé Urban Courier.</span>
+        <div class="go">Ouvrir</div>
+      </a>
+    </div>
+    <h2>Comptes de test</h2>
+    <table>
+      <thead>
+        <tr><th>Rôle</th><th>Nom</th><th>Téléphone</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Client</td><td>Mawuli Abalo</td><td><code>90 20 00 01</code></td></tr>
+        <tr><td>Livreur salarié</td><td>Kodjo Afanou</td><td><code>90 10 00 01</code></td></tr>
+        <tr><td>Livreur partenaire</td><td>Afi Dosseh</td><td><code>90 10 00 02</code></td></tr>
+        <tr><td>Super Admin</td><td>Ama Seka</td><td><code>90 00 00 01</code></td></tr>
+        <tr><td>Admin Tokoin</td><td>Esi Lawson</td><td><code>90 00 00 12</code></td></tr>
+      </tbody>
+    </table>
+    <p class="lead">Indicatif +228. Le code à 6 chiffres est toujours 123456. Un numéro client inconnu crée un compte particulier.</p>
+  </main>
+</body>
+</html>

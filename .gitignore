@@ -1,0 +1,25 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+*.iml
+.idea/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Env & logs
+.env
+.env.local
+*.log
+
+# OS
+.DS_Store
+
+# Netlify (si un jour utilisé)
+.netlify
